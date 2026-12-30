@@ -26,7 +26,6 @@ ollama pull gemma4:e4b
 
 - Web app: `python3 server.py`, open http://localhost:8000, then turn on **Use Local Ollama** in Settings.
 - Terminal app: `python3 microsprint.py`
-- Model check: `python3 check_gemma.py`
 - Tests: `python3 -m unittest discover tests`
 
 ## Privacy and limitations
