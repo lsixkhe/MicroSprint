@@ -1,0 +1,153 @@
+.glass {
+  background: rgba(24, 24, 27, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+html:not(.dark) .glass {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+.perspective {
+  perspective: 1200px;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+:root {
+  color-scheme: light;
+  --n50: 13 19 31;
+  --n100: 23 32 48;
+  --n200: 36 46 64;
+  --n300: 54 66 87;
+  --n400: 82 96 119;
+  --n500: 108 123 147;
+  --n600: 160 173 193;
+  --n700: 203 212 225;
+  --n800: 226 232 240;
+  --n900: 255 255 255;
+  --n950: 244 246 250;
+  --a50: 18 32 68;
+  --a100: 26 48 100;
+  --a200: 30 60 128;
+  --a300: 30 70 160;
+  --a400: 37 86 190;
+  --a500: 47 99 210;
+  --a600: 36 80 175;
+  --a700: 36 74 160;
+  --a800: 191 219 254;
+  --a900: 219 234 254;
+  --a950: 239 246 255;
+  --card: #fff;
+  --line: #dde3ed;
+}
+:root.dark {
+  color-scheme: dark;
+  --n50: 248 250 252;
+  --n100: 237 241 247;
+  --n200: 221 228 238;
+  --n300: 190 201 217;
+  --n400: 146 160 182;
+  --n500: 108 123 147;
+  --n600: 78 92 115;
+  --n700: 54 66 87;
+  --n800: 36 46 64;
+  --n900: 24 33 49;
+  --n950: 13 19 31;
+  --a50: 239 246 255;
+  --a100: 219 234 254;
+  --a200: 191 219 254;
+  --a300: 147 197 253;
+  --a400: 122 170 250;
+  --a500: 59 111 224;
+  --a600: 45 92 196;
+  --a700: 36 74 160;
+  --a800: 30 60 128;
+  --a900: 26 48 100;
+  --a950: 18 32 68;
+  --card: #141d2e;
+  --line: #26324a;
+}
+body {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  line-height: 1.55;
+}
+.glass,
+html:not(.dark) .glass {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+aside.glass {
+  border-radius: 0;
+  border-width: 0 1px 0 0;
+}
+main [class*="border-white"] {
+  border-color: var(--line);
+}
+main button[class*="rounded"],
+main input,
+main textarea,
+main select {
+  border-radius: 7px;
+}
+main input,
+main textarea,
+main select {
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+main h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.nav-btn {
+  border-radius: 6px;
+  text-align: left;
+}
+.nav-btn:hover {
+  background: rgb(var(--n800) / 0.6);
+}
+#kpi-grid {
+  gap: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+#kpi-grid > div {
+  border: 0;
+  background: none;
+}
+#kpi-grid .font-mono {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+:focus-visible {
+  outline: 2px solid rgb(var(--a500));
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

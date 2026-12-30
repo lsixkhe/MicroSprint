@@ -1,0 +1,8 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+study_data.json
+study_data.json.*
+.DS_Store
+.env

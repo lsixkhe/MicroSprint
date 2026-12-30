@@ -1,0 +1,195 @@
+/* Visual design: deep ink sidebar, calm canvas, one green-teal accent */
+:root {
+  --a50: 236 253 248;
+  --a100: 209 250 237;
+  --a200: 167 243 220;
+  --a300: 13 118 102;
+  --a400: 13 130 112;
+  --a500: 15 138 118;
+  --a600: 12 112 97;
+  --a700: 12 96 84;
+  --a800: 12 76 68;
+  --a900: 10 62 56;
+  --a950: 4 40 36;
+  --n950: 245 247 246;
+  --line: #e3e9e6;
+  --shadow:
+    0 1px 2px rgb(16 35 31 / 0.05), 0 8px 24px -16px rgb(16 35 31 / 0.25);
+}
+:root.dark {
+  --a300: 110 231 200;
+  --a400: 61 214 180;
+  --a500: 20 150 128;
+  --n950: 11 18 17;
+  --card: #131e1c;
+  --line: #243532;
+  --shadow: none;
+}
+body,
+main button,
+main input,
+main textarea,
+main select,
+aside {
+  font-family: Manrope, system-ui, sans-serif;
+}
+.glass,
+html:not(.dark) .glass {
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+main {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+main h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+main button {
+  transition:
+    transform 0.15s,
+    filter 0.15s;
+  font-weight: 600;
+}
+main button:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+main input,
+main textarea,
+main select {
+  border-radius: 10px;
+  padding-block: 0.6rem;
+}
+
+aside.glass,
+html:not(.dark) aside.glass {
+  background: #0f1f1c;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  --n100: 236 244 242;
+  --n400: 145 168 162;
+  --line: #233b36;
+  color: #ecf4f2;
+}
+aside .nav-btn {
+  color: #b7ccc7;
+  background: transparent;
+  border-radius: 10px;
+}
+aside .nav-btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+aside .nav-btn:hover {
+  background: rgb(255 255 255 / 0.06);
+  color: #fff;
+}
+aside .nav-btn[class*="bg-"] {
+  background: rgb(61 214 180 / 0.16);
+  color: #fff;
+  box-shadow: inset 3px 0 0 #3dd6b4;
+}
+aside #theme-toggle {
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: none;
+  color: #ecf4f2;
+}
+aside #sidebar-mode-badge {
+  color: #7ee8cd;
+}
+
+#tab-dashboard > header {
+  padding: 1.75rem;
+  border-radius: 20px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 90% 0%, #1f8d78 0, transparent 55%), #0f2925;
+}
+#tab-dashboard > header p {
+  color: #b9d8d1;
+}
+#tab-dashboard > header button {
+  background: #fff;
+  color: #0f2925;
+  padding: 0.8rem 1.25rem;
+}
+#kpi-grid,
+html:not(.dark) #kpi-grid {
+  display: grid;
+  gap: 1rem;
+  background: none;
+  border: 0;
+}
+#kpi-grid > div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 1.1rem 1.25rem;
+}
+#kpi-grid > div:first-child {
+  border-top: 3px solid rgb(var(--a500));
+}
+#kpi-grid .text-2xl {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+#tasks-list > div:hover,
+#bugs-list > div:hover {
+  border-color: rgb(var(--a500));
+}
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: rgb(var(--a500));
+}
+#tab-timer .max-w-md {
+  max-width: 30rem;
+}
+#timer-ring {
+  stroke: rgb(var(--a500));
+  transition: stroke-dashoffset 0.5s linear;
+}
+#tab-timer circle:first-of-type {
+  stroke: var(--line);
+}
+#timer-display {
+  font-family: Manrope, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+#presets {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#presets button {
+  background: var(--card);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  box-shadow: none;
+}
+.flip-face {
+  box-shadow: var(--shadow);
+}
+nav.fixed {
+  border-radius: 0;
+  overflow-x: auto;
+}
+@media (max-width: 767px) {
+  main {
+    padding-bottom: 5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main button:hover:not(:disabled) {
+    transform: none;
+  }
+}

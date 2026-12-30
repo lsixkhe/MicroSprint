@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Anti-procrastination study tracker: focus timer, tasks, flashcards and recall reviews."
+    />
+    <meta name="theme-color" content="#0f1f1c" />
+    <meta property="og:title" content="MicroSprint" />
+    <meta
+      property="og:description"
+      content="Start small, stay focused and remember what you study."
+    />
+    <title>MicroSprint AI — CS &amp; Labs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              zinc: {
+                50: "rgb(var(--n50) / <alpha-value>)",
+                100: "rgb(var(--n100) / <alpha-value>)",
+                200: "rgb(var(--n200) / <alpha-value>)",
+                300: "rgb(var(--n300) / <alpha-value>)",
+                400: "rgb(var(--n400) / <alpha-value>)",
+                500: "rgb(var(--n500) / <alpha-value>)",
+                600: "rgb(var(--n600) / <alpha-value>)",
+                700: "rgb(var(--n700) / <alpha-value>)",
+                800: "rgb(var(--n800) / <alpha-value>)",
+                900: "rgb(var(--n900) / <alpha-value>)",
+                950: "rgb(var(--n950) / <alpha-value>)",
+              },
+              indigo: {
+                50: "rgb(var(--a50) / <alpha-value>)",
+                100: "rgb(var(--a100) / <alpha-value>)",
+                200: "rgb(var(--a200) / <alpha-value>)",
+                300: "rgb(var(--a300) / <alpha-value>)",
+                400: "rgb(var(--a400) / <alpha-value>)",
+                500: "rgb(var(--a500) / <alpha-value>)",
+                600: "rgb(var(--a600) / <alpha-value>)",
+                700: "rgb(var(--a700) / <alpha-value>)",
+                800: "rgb(var(--a800) / <alpha-value>)",
+                900: "rgb(var(--a900) / <alpha-value>)",
+                950: "rgb(var(--a950) / <alpha-value>)",
+              },
+              cyan: {
+                50: "rgb(var(--a50) / <alpha-value>)",
+                100: "rgb(var(--a100) / <alpha-value>)",
+                200: "rgb(var(--a200) / <alpha-value>)",
+                300: "rgb(var(--a300) / <alpha-value>)",
+                400: "rgb(var(--a400) / <alpha-value>)",
+                500: "rgb(var(--a500) / <alpha-value>)",
+                600: "rgb(var(--a600) / <alpha-value>)",
+                700: "rgb(var(--a700) / <alpha-value>)",
+                800: "rgb(var(--a800) / <alpha-value>)",
+                900: "rgb(var(--a900) / <alpha-value>)",
+                950: "rgb(var(--a950) / <alpha-value>)",
+              },
+            },
+            fontFamily: {
+              sans: ["IBM Plex Sans", "system-ui", "sans-serif"],
+              mono: ["ui-monospace", "Menlo", "monospace"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="icon" type="image/png" href="logo.png" />
+  </head>
+  <body
+    class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col md:flex-row transition-colors duration-300"
+  >
+    <!-- Desktop Sidebar -->
+    <aside
+      class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 glass border-r border-white/10 p-5 z-20"
+    >
+      <div class="flex items-center gap-3 mb-8">
+        <img
+          src="logo.png"
+          alt="MicroSprint AI logo"
+          style="
+            width: 60px;
+            height: 60px;
+            flex: none;
+            filter: drop-shadow(0 0 2px rgb(209 250 237 / 0.7));
+          "
+        />
+        <div>
+          <h1 class="font-bold text-base leading-tight">StudyBuddy</h1>
+        </div>
+      </div>
+
+      <nav class="space-y-1 flex-1">
+        <button
+          data-tab="dashboard"
+          class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium"
+        >
+          Dashboard
+        </button>
+        <button
+          data-tab="tasks"
+          class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium"
+        >
+          Tasks &amp; Coach
+        </button>
+        <button
+          data-tab="timer"
+          class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium"
+        >
+          Focus Timer
+        </button>
+        <button
+          data-tab="practice"
+          class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium"
+        >
+          Practice Studio
+        </button>
+        <button
+          data-tab="bugs"
+          class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium"
+        >
+          Bug Post-Mortem
+        </button>
+        <button
+          data-tab="settings"
+          class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium"
+        >
+          Settings
+        </button>
+      </nav>
+
+      <div class="pt-4 border-t border-white/10 space-y-3">
+        <div class="flex items-center justify-between text-xs px-1">
+          <span class="text-zinc-400">AI Backend</span>
+          <span
+            id="sidebar-mode-badge"
+            class="font-mono px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30"
+            >DEMO</span
+          >
+        </div>
+        <button
+          id="theme-toggle"
+          class="w-full py-2 px-3 rounded-xl text-xs font-medium glass hover:bg-white/10 transition flex items-center justify-center gap-2"
+        >
+          <span id="theme-label">Light Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main
+      class="flex-1 md:ml-64 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 max-w-6xl w-full mx-auto"
+    >
+      <!-- DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel space-y-6">
+        <header
+          class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+        >
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+              Dashboard
+            </h2>
+            <p class="text-zinc-400 text-sm mt-1">
+              Pick one small task and start a short focus session.
+            </p>
+          </div>
+          <button
+            onclick="quickStartFive()"
+            class="px-4 py-2.5 rounded-xl bg-indigo-500 text-white font-semibold text-sm"
+          >
+            Quick-Start 5-Min Focus
+          </button>
+        </header>
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-4" id="kpi-grid"></div>
+        <div class="grid gap-6">
+          <div class="glass rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold">Active CS &amp; Study Queue</h3>
+              <button
+                onclick="switchTab('tasks')"
+                class="text-xs text-indigo-400 hover:underline"
+              >
+                View all
+              </button>
+            </div>
+            <div id="dashboard-tasks" class="space-y-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-tasks" class="tab-panel hidden space-y-6">
+        <header><h2 class="text-2xl font-bold">Tasks</h2></header>
+        <form
+          id="add-task-form"
+          class="glass rounded-2xl p-4 flex flex-col sm:flex-row gap-3"
+        >
+          <input
+            id="task-title-input"
+            type="text"
+            required
+            placeholder="e.g., Implement Dijkstra with min-heap"
+            class="flex-1 bg-zinc-900/70 border border-white/10 rounded-xl px-4 py-2.5 text-sm"
+          />
+          <select
+            id="task-mode-input"
+            class="bg-zinc-900/70 border border-white/10 rounded-xl px-3 py-2.5 text-sm"
+          >
+            <option value="cs">CS / Practical</option>
+            <option value="general">General / Essay</option>
+          </select>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-sm font-semibold"
+          >
+            Add Task
+          </button>
+        </form>
+        <div id="tasks-list" class="space-y-3"></div>
+      </section>
+
+      <!-- TIMER -->
+      <section id="tab-timer" class="tab-panel hidden space-y-6">
+        <header class="text-center">
+          <h2 class="text-2xl font-bold">Focus Timer</h2>
+        </header>
+        <div
+          class="glass rounded-3xl p-8 max-w-md mx-auto flex flex-col items-center space-y-6"
+        >
+          <div class="relative w-56 h-56 flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 200 200">
+              <circle
+                cx="100"
+                cy="100"
+                r="88"
+                stroke="rgba(255,255,255,0.08)"
+                stroke-width="10"
+                fill="none"
+              />
+              <circle
+                id="timer-ring"
+                cx="100"
+                cy="100"
+                r="88"
+                stroke="url(#grad)"
+                stroke-width="10"
+                fill="none"
+                stroke-linecap="round"
+                stroke-dasharray="552.92"
+                stroke-dashoffset="0"
+              />
+              <defs>
+                <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#6366f1" />
+                  <stop offset="100%" stop-color="#06b6d4" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="absolute text-center">
+              <div id="timer-display" class="font-mono text-5xl font-bold">
+                05:00
+              </div>
+              <div
+                id="timer-status"
+                aria-live="polite"
+                class="text-xs text-zinc-400 mt-1"
+              >
+                Ready
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button
+              onclick="setTimerMinutes(5)"
+              class="px-3 py-1.5 rounded-lg glass text-xs font-mono"
+            >
+              5m
+            </button>
+            <button
+              onclick="setTimerMinutes(15)"
+              class="px-3 py-1.5 rounded-lg glass text-xs font-mono"
+            >
+              15m
+            </button>
+            <button
+              onclick="setTimerMinutes(25)"
+              class="px-3 py-1.5 rounded-lg glass text-xs font-mono"
+            >
+              25m
+            </button>
+          </div>
+          <div class="flex gap-3 w-full">
+            <button
+              id="timer-start-btn"
+              onclick="toggleTimer()"
+              class="flex-1 py-2.5 rounded-xl bg-indigo-500 text-white font-semibold text-sm"
+            >
+              Start
+            </button>
+            <button
+              onclick="resetTimer()"
+              class="px-5 py-2.5 rounded-xl glass text-sm"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRACTICE -->
+      <section id="tab-practice" class="tab-panel hidden space-y-6">
+        <header
+          class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+        >
+          <h2 class="text-2xl font-bold">Practice Studio</h2>
+          <div class="flex gap-2">
+            <button
+              data-pmode="flashcards"
+              class="pmode-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-500 text-white"
+            >
+              Flashcards
+            </button>
+            <button
+              data-pmode="trace"
+              class="pmode-btn px-3 py-1.5 rounded-lg text-xs font-medium glass"
+            >
+              Code Trace
+            </button>
+            <button
+              data-pmode="quiz"
+              class="pmode-btn px-3 py-1.5 rounded-lg text-xs font-medium glass"
+            >
+              3-Q Quiz
+            </button>
+          </div>
+        </header>
+        <div id="pmode-flashcards" class="pmode-panel space-y-5">
+          <div class="flex justify-between text-xs text-zinc-400 font-mono">
+            <span id="fc-counter">Card 1 / 4</span
+            ><span id="fc-rating-badge">UNRATED</span>
+          </div>
+          <div
+            class="perspective h-64 max-w-2xl mx-auto cursor-pointer"
+            onclick="flipCard()"
+          >
+            <div id="flashcard" class="flip-card w-full h-full">
+              <div class="flip-card-inner">
+                <div
+                  class="flip-face glass rounded-3xl p-8 flex flex-col items-center justify-center text-center"
+                >
+                  <span class="text-xs font-mono text-indigo-400 mb-3"
+                    >FRONT · CLICK TO FLIP</span
+                  >
+                  <p id="fc-front" class="text-lg font-medium"></p>
+                </div>
+                <div
+                  class="flip-face flip-back glass rounded-3xl p-8 flex flex-col items-center justify-center text-center"
+                >
+                  <span class="text-xs font-mono text-cyan-400 mb-3"
+                    >ANSWER</span
+                  >
+                  <p id="fc-back" class="text-sm sm:text-base"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-center gap-3">
+            <button
+              onclick="rateCard('hard')"
+              class="px-5 py-2 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/30 text-sm"
+            >
+              Hard
+            </button>
+            <button
+              onclick="rateCard('good')"
+              class="px-5 py-2 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/30 text-sm"
+            >
+              Good
+            </button>
+            <button
+              onclick="rateCard('easy')"
+              class="px-5 py-2 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-sm"
+            >
+              Easy
+            </button>
+          </div>
+        </div>
+        <div
+          id="pmode-trace"
+          class="pmode-panel hidden max-w-2xl mx-auto glass rounded-2xl p-6 space-y-4"
+        >
+          <pre
+            id="trace-code"
+            class="bg-zinc-900 rounded-xl p-4 font-mono text-xs text-emerald-300 overflow-x-auto"
+          ></pre>
+          <p id="trace-question" class="text-sm"></p>
+          <button
+            onclick="
+              document
+                .getElementById('trace-solution')
+                .classList.toggle('hidden')
+            "
+            class="px-4 py-2 rounded-xl bg-indigo-500 text-white text-xs font-semibold"
+          >
+            Reveal Solution
+          </button>
+          <div
+            id="trace-solution"
+            class="hidden p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-sm"
+          ></div>
+        </div>
+        <div
+          id="pmode-quiz"
+          class="pmode-panel hidden max-w-2xl mx-auto space-y-4"
+          id="quiz-container"
+        ></div>
+      </section>
+
+      <!-- BUGS -->
+      <section id="tab-bugs" class="tab-panel hidden space-y-6">
+        <h2 class="text-2xl font-bold">Bug Post-Mortem Log</h2>
+        <form
+          id="add-bug-form"
+          class="glass rounded-2xl p-5 grid sm:grid-cols-2 gap-3"
+        >
+          <input
+            id="bug-topic"
+            required
+            placeholder="Topic / Lab"
+            class="bg-zinc-900/70 border border-white/10 rounded-xl px-4 py-2.5 text-sm"
+          />
+          <input
+            id="bug-error"
+            required
+            placeholder="Symptom / Error"
+            class="bg-zinc-900/70 border border-white/10 rounded-xl px-4 py-2.5 text-sm"
+          />
+          <input
+            id="bug-cause"
+            required
+            placeholder="Root cause"
+            class="bg-zinc-900/70 border border-white/10 rounded-xl px-4 py-2.5 text-sm"
+          />
+          <input
+            id="bug-fix"
+            required
+            placeholder="Fix / test"
+            class="bg-zinc-900/70 border border-white/10 rounded-xl px-4 py-2.5 text-sm"
+          />
+          <button
+            type="submit"
+            class="sm:col-span-2 py-2.5 rounded-xl bg-cyan-600 text-white font-semibold text-sm"
+          >
+            Save Post-Mortem
+          </button>
+        </form>
+        <div id="bugs-list" class="space-y-3"></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="tab-settings" class="tab-panel hidden space-y-6 max-w-2xl">
+        <h2 class="text-2xl font-bold">Settings</h2>
+        <div class="glass rounded-2xl p-5 space-y-4">
+          <label class="flex items-center justify-between text-sm"
+            ><span>Use Local Ollama (Gemma 4)</span
+            ><input
+              id="ollama-toggle"
+              type="checkbox"
+              class="w-5 h-5 accent-indigo-500"
+          /></label>
+          <input
+            id="ollama-url"
+            type="text"
+            value="http://localhost:11434/api/chat"
+            class="w-full bg-zinc-900/70 border border-white/10 rounded-xl px-3 py-2 text-xs font-mono"
+          />
+          <input
+            id="ollama-model"
+            type="text"
+            value="gemma4:e4b"
+            class="w-full bg-zinc-900/70 border border-white/10 rounded-xl px-3 py-2 text-xs font-mono"
+          />
+          <div class="flex gap-3">
+            <button
+              onclick="saveSettings()"
+              class="px-4 py-2 rounded-xl bg-indigo-500 text-white text-xs font-semibold"
+            >
+              Save
+            </button>
+            <button
+              onclick="exportData()"
+              class="px-4 py-2 rounded-xl glass text-xs"
+            >
+              Export JSON
+            </button>
+            <label class="px-4 py-2 rounded-xl glass text-xs cursor-pointer"
+              >Import JSON<input
+                id="import-file"
+                type="file"
+                accept=".json"
+                class="sr-only"
+            /></label>
+            <button
+              onclick="resetDemoData()"
+              class="px-4 py-2 rounded-xl bg-rose-500/15 text-rose-400 text-xs"
+            >
+              Reset all data
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Nav -->
+    <nav
+      class="md:hidden fixed bottom-0 inset-x-0 glass border-t border-white/10 flex justify-around py-2 text-[10px] z-30"
+    >
+      <button data-tab="dashboard" class="mnav-btn px-2 py-1 rounded-lg">
+        Home
+      </button>
+      <button data-tab="tasks" class="mnav-btn px-2 py-1 rounded-lg">
+        Tasks
+      </button>
+      <button data-tab="timer" class="mnav-btn px-2 py-1 rounded-lg">
+        Timer
+      </button>
+      <button data-tab="practice" class="mnav-btn px-2 py-1 rounded-lg">
+        Drill
+      </button>
+      <button data-tab="bugs" class="mnav-btn px-2 py-1 rounded-lg">
+        Bugs
+      </button>
+      <button data-tab="settings" class="mnav-btn px-2 py-1 rounded-lg">
+        Settings
+      </button>
+    </nav>
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="theme.css" />
+    <script src="app.js"></script>
+  </body>
+</html>
